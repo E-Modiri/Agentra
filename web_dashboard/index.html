@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmokeFree AI Multi-Agent Coaching Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="icon">🚭</span>
+                <h1>SmokeFree <span class="accent-text">Multi-Agent Portal</span></h1>
+            </div>
+            <div class="status-badge-area">
+                <div class="badge phase-badge" id="phase-badge">Phase: Familiarization</div>
+                <div class="badge day-badge" id="day-badge">Day 0</div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            
+            <!-- LEFT SIDEBAR: PROFILE & CHECK-IN -->
+            <aside class="sidebar-left">
+                <!-- User Profile Card -->
+                <div class="glass-card profile-card">
+                    <h2>Patient Profile</h2>
+                    <div class="profile-details">
+                        <div class="detail-row"><strong>Name:</strong> <span id="profile-name">Loading...</span></div>
+                        <div class="detail-row"><strong>Age:</strong> <span id="profile-age">Loading...</span></div>
+                        <div class="detail-row"><strong>Sex:</strong> <span id="profile-sex">Loading...</span></div>
+                        <div class="detail-row"><strong>Cigs/Day:</strong> <span id="profile-cigs">Loading...</span></div>
+                        <div class="detail-row"><strong>Time to First Cig:</strong> <span id="profile-tfc">Loading...</span></div>
+                    </div>
+                </div>
+
+                <!-- Simulation Slider -->
+                <div class="glass-card simulation-card">
+                    <h2>Program Timeline Simulator</h2>
+                    <p class="card-desc">Slide to simulate time progressing over the 3-month program.</p>
+                    <div class="slider-container">
+                        <input type="range" id="time-slider" min="0" max="90" value="0" class="range-slider">
+                        <div class="slider-labels">
+                            <span>Day 0</span>
+                            <span>Day 45</span>
+                            <span>Day 90</span>
+                        </div>
+                    </div>
+                    <button class="btn secondary-btn" id="simulate-days-btn">Fast-Forward 15 Days</button>
+                    <button class="btn primary-btn" id="simulate-scheduled-btn" style="margin-top: 0.5rem; background: linear-gradient(135deg, var(--accent-green), #047857); box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3);">Simulate Tomorrow's Scheduled Message</button>
+                </div>
+
+                <!-- Daily Check-in Selectors -->
+                <div class="glass-card checkin-card">
+                    <h2>Daily Check-in Selector</h2>
+                    <form id="checkin-form">
+                        <h3>1. Emotions (Select all)</h3>
+                        <div class="checkbox-grid">
+                            <label><input type="checkbox" name="emotions" value="stressed"> Stressed</label>
+                            <label><input type="checkbox" name="emotions" value="anxious"> Anxious</label>
+                            <label><input type="checkbox" name="emotions" value="bored"> Bored</label>
+                            <label><input type="checkbox" name="emotions" value="down"> Down</label>
+                            <label><input type="checkbox" name="emotions" value="lonely"> Lonely</label>
+                            <label><input type="checkbox" name="emotions" value="happy"> Happy</label>
+                        </div>
+
+                        <h3>2. Environment</h3>
+                        <div class="checkbox-grid">
+                            <label><input type="checkbox" name="environment" value="alone"> Alone</label>
+                            <label><input type="checkbox" name="environment" value="friends"> With Friends</label>
+                            <label><input type="checkbox" name="environment" value="family"> With Family</label>
+                            <label><input type="checkbox" name="environment" value="colleagues"> With Colleagues</label>
+                        </div>
+
+                        <h3>3. Activity</h3>
+                        <div class="checkbox-grid">
+                            <label><input type="checkbox" name="occupation" value="working"> Working</label>
+                            <label><input type="checkbox" name="occupation" value="relaxing"> Relaxing</label>
+                            <label><input type="checkbox" name="occupation" value="drinking"> Drinking</label>
+                            <label><input type="checkbox" name="occupation" value="eating"> Eating</label>
+                            <label><input type="checkbox" name="occupation" value="bed"> Going to bed</label>
+                        </div>
+
+                        <h3>4. Craving Level (0-10)</h3>
+                        <input type="range" id="craving-range" min="0" max="10" value="0" class="range-slider">
+                        <div class="range-val" id="craving-val">0</div>
+
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="lapsed-checkbox"> Lapsed/Smoked Today
+                        </label>
+
+                        <button type="submit" class="btn primary-btn">Log & Run Agent Flow</button>
+                    </form>
+                </div>
+
+                <!-- Final Evaluation Panel -->
+                <div class="glass-card evaluation-card hidden" id="evaluation-card">
+                    <h2>Month 3 Program Evaluation</h2>
+                    <div class="eval-metrics">
+                        <div class="metric-box">
+                            <span class="m-val" id="eval-success-rate">0%</span>
+                            <span class="m-label">Success Rate</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="m-val" id="eval-slips">0</span>
+                            <span class="m-label">Total Slips</span>
+                        </div>
+                    </div>
+                    <div class="plan-box">
+                        <h3>Future Plan:</h3>
+                        <p id="eval-plan-name">Reset & Restart Program</p>
+                    </div>
+                    <p class="eval-details" id="eval-recommendation">Recommendation text...</p>
+                </div>
+            </aside>
+
+            <!-- CENTER: CHAT ASSISTANT INTERFACE -->
+            <section class="chat-area">
+                <div class="glass-card chat-card">
+                    <div class="chat-header">
+                        <div class="agent-avatar"><img src="assets/agentra_logo.png" alt="Agentra"></div>
+                        <div class="agent-info">
+                            <h3>Agentra</h3>
+                            <span class="status">Smoking Cessation Coach (Active)</span>
+                        </div>
+                        <button class="exit-btn" id="exit-btn">Exit</button>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Messages dynamically added here -->
+                    </div>
+                    <div class="chat-suggestions">
+                        <button class="sug-btn" onclick="sendSuggestion('Bad mood')">Bad mood</button>
+                        <button class="sug-btn" onclick="sendSuggestion('Stress')">Stress</button>
+                        <button class="sug-btn" onclick="sendSuggestion('Smokers')">Smokers</button>
+                        <button class="sug-btn" onclick="sendSuggestion('Alcohol')">Alcohol</button>
+                        <button class="sug-btn" onclick="sendSuggestion('Other')">Other</button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Ask Agentra a question or log your mood..." autocomplete="off">
+                        <button class="btn send-btn" id="send-btn">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT SIDEBAR: REASONING & OBSERVABILITY -->
+            <aside class="sidebar-right">
+                <!-- Gauge Cards -->
+                <div class="glass-card risk-gauges-card">
+                    <h2>Neural Risk Estimations</h2>
+                    <div class="gauges-flex">
+                        <div class="gauge-box">
+                            <div class="gauge-body">
+                                <div class="gauge-fill" id="craving-gauge" style="transform: rotate(0.12turn);"></div>
+                                <div class="gauge-cover"><span id="craving-prob-text">15%</span></div>
+                            </div>
+                            <span class="g-label">Craving Probability</span>
+                        </div>
+                        <div class="gauge-box">
+                            <div class="gauge-body">
+                                <div class="gauge-fill" id="lapse-gauge" style="transform: rotate(0.05turn);"></div>
+                                <div class="gauge-cover"><span id="lapse-prob-text">5%</span></div>
+                            </div>
+                            <span class="g-label">Lapse Probability</span>
+                        </div>
+                    </div>
+                    <p class="model-meta">Active Models: <span id="active-models">Craving: GRU | Lapse: RF</span></p>
+                </div>
+
+                <!-- Security & Evaluation Panel -->
+                <div class="glass-card security-card" id="security-card">
+                    <h2>Security &amp; Evaluation Panel</h2>
+                    <div class="security-flex" style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                        <div><strong>Sanitized Input:</strong> <span id="sec-sanitized-input" style="color: var(--accent-green); font-style: italic;">None yet.</span></div>
+                        <div><strong>Redacted PII Categories:</strong> <span id="sec-redacted-categories" class="badge" style="background: rgba(255, 255, 255, 0.1); padding: 2px 6px; border-radius: 4px;">None</span></div>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.3rem;">
+                            <div><strong>Prompt Injection:</strong> <span id="sec-injection-flag" style="font-weight: bold; color: var(--accent-green);">No</span></div>
+                            <div><strong>Emergency Override:</strong> <span id="sec-emergency-flag" style="font-weight: bold; color: var(--accent-green);">No</span></div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <div><strong>LLM Called:</strong> <span id="sec-llm-flag" style="font-weight: bold; color: var(--text-muted);">No</span></div>
+                            <div><strong>RAG Chunks Used:</strong> <span id="sec-rag-count" style="font-weight: bold;">0</span></div>
+                        </div>
+                        <div style="margin-top: 0.3rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 0.3rem;">
+                            <strong>Final Safe Response:</strong>
+                            <p id="sec-safe-response" style="font-size: 0.85rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">None</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.3rem; background: rgba(16, 185, 129, 0.1); padding: 4px 8px; border-radius: 4px;">
+                            <strong>Local Evaluation Grade:</strong>
+                            <span id="sec-eval-score" style="font-weight: bold; color: var(--accent-green); font-size: 1.1rem;">N/A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explainability / SHAP deltas -->
+                <div class="glass-card explain-card">
+                    <h2>Model Explainability (SHAP Deltas)</h2>
+                    <div class="shap-list" id="shap-list">
+                        <p class="empty-state">Submit a check-in to view feature contribution weights.</p>
+                    </div>
+                </div>
+
+                <!-- RAG content -->
+                <div class="glass-card rag-card">
+                    <h2>RAG Knowledge Retrieval</h2>
+                    <div class="rag-content">
+                        <div class="retrieved-title">Snippet Title: <span id="rag-title">ACT Urge Surfing</span></div>
+                        <div class="retrieved-text" id="rag-text">
+                            Retrieved grounding advice will render here.
+                        </div>
+                        <div class="rationale-box">
+                            <strong>Agent Rationale:</strong>
+                            <p id="rag-rationale">Retrieved general coping rules.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workflow Logs -->
+                <div class="glass-card workflow-card">
+                    <h2>Multi-Agent Pipeline Logs</h2>
+                    <div class="workflow-logs" id="workflow-logs">
+                        <div class="log-row"><span class="time">[12:00:00]</span> <span class="agent">[RootAgent]</span> Pipeline initialized. Ready for check-in.</div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Script integrations -->
+    <script src="js/app.js"></script>
+</body>
+</html>

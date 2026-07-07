@@ -1,0 +1,62 @@
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints
+
+# Virtual Environments
+venv/
+env/
+.venv/
+ENV/
+bin/
+lib/
+include/
+pip-selfcheck.json
+
+# Local Databases & Storage
+memory/*.db
+*.db
+memory/storage.db
+
+# Environment Variables & Keys
+.env
+.env.*
+secrets.json
+
+# IDEs & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Local Logs & Scratch Files
+logs/
+*.log
+scratch/
+.system_generated/
+.gemini/
+tests/eval/traces.json
+
+# Temporary Node modules
+node_modules/
+dist/
+build/
+
+# Data / private research files
+*.xlsx
+*.docx
+*.pdf
+*.pptx
+
+# Trained model artifacts
+*.pth
+*.joblib
+*.pkl
+models/model_metadata.json
